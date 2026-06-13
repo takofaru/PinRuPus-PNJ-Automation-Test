@@ -1,0 +1,482 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengaturan | Library Booking App</title>
+    <base href="/" />
+    <link href="css/output.css" rel="stylesheet">
+</head>
+
+<body class="min-h-dvh bg-slate-100">
+    <!-- sidebar -->
+    <aside
+        class="hidden md:flex group flex-col fixed items-start justify-between overflow-hidden left-0 top-0 h-dvh bg-primary text-white rounded-r-3xl transition-all duration-300 w-24 hover:w-80 z-10 border-r border-emerald-700">
+        <ul class="flex flex-col mt-10 space-y-4 w-full px-3">
+            <!-- sidebar items -->
+            <!-- Logo -->
+             <li class="w-full px-3">
+                <div
+                    class="flex items-center gap-4 p-3 w-full  ">
+                    <img src="/src/logoPinrupus.png" alt="Logo" class="size-6 shrink-0">
+                    <span
+                        class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2.5 group-hover:translate-x-0 font-semibold text-lg tracking-wide">
+                        PinRuPus PNJ
+                    </span>
+            </div>
+             </li>
+            <li class="w-full px-3">
+                <a class="flex items-center gap-4 p-3 w-full rounded-xl hover:bg-emerald-600 transition-all "
+                                            href="/"
+                    >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-house size-6 shrink-0">
+                        <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                        <path
+                            d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    </svg>
+                    <span
+                        class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2.5 group-hover:translate-x-0">
+                        Beranda
+                    </span>
+                </a>
+            </li>
+            <!-- Main navigation 😋-->
+                            <!-- Guest 🥸 -->
+                <li class="w-full px-3">
+                    <a href="/login"
+                        class="flex items-center gap-4 p-3 w-full rounded-xl hover:bg-emerald-600 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-circle-icon lucide-circle size-6 shrink-0">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        <span
+                            class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2.5 group-hover:translate-x-0">
+                            Login
+                        </span>
+                    </a>
+                </li>
+                <li class="w-full px-3">
+                    <a href="/register"
+                        class="flex items-center gap-4 p-3 w-full rounded-xl hover:bg-emerald-600 transition-all">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-circle-icon lucide-circle size-6 shrink-0">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        <span
+                            class="whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2.5 group-hover:translate-x-0">
+                            Register
+                        </span>
+                    </a>
+                </li>
+                    </ul>
+        <!-- Bagian bawah 🤔 -->
+        <ul class="flex flex-col mt-10 space-y-4 w-full px-3">
+                            <!-- Empty -->
+                    </ul>
+    </aside>
+    <!-- Main Content -->
+    <main class="py-12 md:pt-0 min-h-dvh md:pl-24">
+        <div class="mx-auto bg-primary md:bg-slate-100">
+
+            <div class="bg-white top-0 left-0 w-24 h-40 fixed -z-10 hidden md:block">
+                <!-- empty div for bg -->
+            </div>
+            <!-- Flash Toaster Messages -->
+            
+                            <input type="checkbox" id="toast-error" class="peer hidden" checked>
+
+                <div
+                    class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-lg peer-checked:flex hidden bg-red-50 border border-red-500 text-red-800 rounded-2xl shadow-xl p-4 transition-all">
+                    <div class="flex items-start gap-3 w-full">
+                        <svg class="w-6 h-6 text-red-500 shrink-0 mt-0.5" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+
+                        <p class="flex-1 font-medium">
+                            Jam tutup harus setelah jam buka                        </p>
+
+                        <label for="toast-error"
+                            class="cursor-pointer text-red-600 hover:text-red-800 text-xl leading-none">
+                            &times;
+                        </label>
+                    </div>
+                </div>
+            
+            
+            
+            <!-- Page Content -->
+            
+<div class="container mx-auto px-4 py-6 max-w-7xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-900">Pengaturan Sistem</h1>
+        <p class="text-gray-600 mt-2">Konfigurasi operasional sistem booking perpustakaan</p>
+    </div>
+
+    
+            <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6 rounded-lg">
+            Jam tutup harus setelah jam buka        </div>
+    
+    <form action="/admin/settings/update" method="post">
+        <input type="hidden" name="_token" value="59f372693b8667fa92974587bd2f05b8f29dae120eba2c41391bd543fd522e8f">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Library Status Card -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border-2 border-emerald-300">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-900">Status Perpustakaan</h3>
+                        <p class="text-sm text-gray-500">Status operasional saat ini</p>
+                    </div>
+                    <a href="/admin/blocked-dates"
+                        class="text-emerald-600 hover:text-emerald-700 font-medium text-sm flex items-center">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                        Kelola Blokir
+                    </a>
+                </div>
+                <div class="space-y-4">
+                                            <div class="flex items-start p-4 bg-emerald-50 rounded-xl border border-emerald-200">
+                            <svg class="w-8 h-8 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <div class="ml-4">
+                                <p class="font-bold text-emerald-900 text-lg">BUKA</p>
+                                <p class="text-sm text-emerald-800 mt-1">Perpustakaan beroperasi normal</p>
+                            </div>
+                        </div>
+                                    </div>
+            </div>
+
+            <!-- Operating Days -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">Hari Operasional</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                                            <label class="flex items-center p-3 border-2 rounded-xl cursor-pointer transition-all hover:bg-gray-50 border-gray-200">
+                            <input type="checkbox" name="operating_day_monday" value="1"                                 class="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
+                            <span class="ml-2 text-sm font-medium text-gray-700">Senin</span>
+                        </label>
+                                            <label class="flex items-center p-3 border-2 rounded-xl cursor-pointer transition-all hover:bg-gray-50 border-gray-200">
+                            <input type="checkbox" name="operating_day_tuesday" value="1"                                 class="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
+                            <span class="ml-2 text-sm font-medium text-gray-700">Selasa</span>
+                        </label>
+                                            <label class="flex items-center p-3 border-2 rounded-xl cursor-pointer transition-all hover:bg-gray-50 border-gray-200">
+                            <input type="checkbox" name="operating_day_wednesday" value="1"                                 class="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
+                            <span class="ml-2 text-sm font-medium text-gray-700">Rabu</span>
+                        </label>
+                                            <label class="flex items-center p-3 border-2 rounded-xl cursor-pointer transition-all hover:bg-gray-50 border-gray-200">
+                            <input type="checkbox" name="operating_day_thursday" value="1"                                 class="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
+                            <span class="ml-2 text-sm font-medium text-gray-700">Kamis</span>
+                        </label>
+                                            <label class="flex items-center p-3 border-2 rounded-xl cursor-pointer transition-all hover:bg-gray-50 border-gray-200">
+                            <input type="checkbox" name="operating_day_friday" value="1"                                 class="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
+                            <span class="ml-2 text-sm font-medium text-gray-700">Jumat</span>
+                        </label>
+                                            <label class="flex items-center p-3 border-2 rounded-xl cursor-pointer transition-all hover:bg-gray-50 border-gray-200">
+                            <input type="checkbox" name="operating_day_saturday" value="1"                                 class="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
+                            <span class="ml-2 text-sm font-medium text-gray-700">Sabtu</span>
+                        </label>
+                                            <label class="flex items-center p-3 border-2 rounded-xl cursor-pointer transition-all hover:bg-gray-50 border-gray-200">
+                            <input type="checkbox" name="operating_day_sunday" value="1"                                 class="w-4 h-4 text-emerald-600 border-gray-300 rounded focus:ring-emerald-500">
+                            <span class="ml-2 text-sm font-medium text-gray-700">Minggu</span>
+                        </label>
+                                    </div>
+            </div>
+
+            <!-- Operating Hours -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">Jam Operasional</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Jam Buka</label>
+                        <input type="time" name="library_open_time" value="08:00AM"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Jam Tutup</label>
+                        <input type="time" name="library_close_time" value="17:00"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Break Times -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">Jam Istirahat</h3>
+                <div class="space-y-4">
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-2">Senin - Kamis</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="time" name="break_start_weekday" value="10:00"
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
+                            <input type="time" name="break_end_weekday" value="13:00"
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-gray-700 mb-2">Jumat</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <input type="time" name="break_start_friday" value="10:00"
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
+                            <input type="time" name="break_end_friday" value="17:00"
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Booking Duration -->
+            <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100 lg:col-span-2">
+                <h3 class="text-xl font-semibold text-gray-900 mb-4">Durasi Booking</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Durasi Minimal (menit)</label>
+                        <input type="number" name="min_booking_duration" value="1" min="1" max="480" step="1"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
+                        <p class="text-xs text-gray-500 mt-1">Minimal 1 menit</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Durasi Maksimal (menit)</label>
+                        <input type="number" name="max_booking_duration" value="480" min="1" max="480" step="1"
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200">
+                        <p class="text-xs text-gray-500 mt-1">Maksimal 480 menit (8 jam)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Save Button -->
+        <div class="flex justify-end mb-8">
+            <button type="submit"
+                class="px-8 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition-colors flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Simpan Pengaturan
+            </button>
+        </div>
+    </form>
+
+    <!-- Blocked Dates Section -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 border border-gray-100">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h3 class="text-xl font-semibold text-gray-900">Tanggal Diblokir</h3>
+                <p class="text-sm text-gray-500">Kelola tanggal yang tidak tersedia untuk booking</p>
+            </div>
+            <a href="/admin/blocked-dates"
+                class="px-4 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition-colors flex items-center">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+                Tambah Blokir
+            </a>
+        </div>
+
+                    <div class="overflow-x-auto">
+                <table class="w-full">
+                    <thead>
+                        <tr class="border-b-2 border-gray-200">
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Periode</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Ruangan</th>
+                            <th class="text-left py-3 px-4 font-semibold text-gray-700">Alasan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                                                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <div class="font-semibold text-gray-800">
+                                        02 Feb 2000                                    </div>
+                                                                            <div class="text-sm text-gray-500">
+                                            s/d 02 Feb 2004                                        </div>
+                                                                    </td>
+                                <td class="py-4 px-4">
+                                                                            <span class="inline-flex px-2 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                                            Semua Ruangan
+                                        </span>
+                                                                    </td>
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-600">Ujian Akhir Semester</span>
+                                </td>
+                            </tr>
+                                                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <div class="font-semibold text-gray-800">
+                                        02 Feb 2000                                    </div>
+                                                                            <div class="text-sm text-gray-500">
+                                            s/d 02 Feb 2004                                        </div>
+                                                                    </td>
+                                <td class="py-4 px-4">
+                                                                            <span class="inline-flex px-2 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                                            Semua Ruangan
+                                        </span>
+                                                                    </td>
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-600">Ujian Akhir Semester</span>
+                                </td>
+                            </tr>
+                                                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <div class="font-semibold text-gray-800">
+                                        02 Feb 2000                                    </div>
+                                                                            <div class="text-sm text-gray-500">
+                                            s/d 02 Feb 2004                                        </div>
+                                                                    </td>
+                                <td class="py-4 px-4">
+                                                                            <span class="inline-flex px-2 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                                            Semua Ruangan
+                                        </span>
+                                                                    </td>
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-600">Ujian Akhir Semester</span>
+                                </td>
+                            </tr>
+                                                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <div class="font-semibold text-gray-800">
+                                        20 Jun 2026                                    </div>
+                                                                            <div class="text-sm text-gray-500">
+                                            s/d 21 Jun 2026                                        </div>
+                                                                    </td>
+                                <td class="py-4 px-4">
+                                                                            <span class="inline-flex px-2 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                                            Semua Ruangan
+                                        </span>
+                                                                    </td>
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-600">asd</span>
+                                </td>
+                            </tr>
+                                                    <tr class="border-b border-gray-100 hover:bg-gray-50">
+                                <td class="py-4 px-4">
+                                    <div class="font-semibold text-gray-800">
+                                        20 Jun 2026                                    </div>
+                                                                            <div class="text-sm text-gray-500">
+                                            s/d 24 Jun 2026                                        </div>
+                                                                    </td>
+                                <td class="py-4 px-4">
+                                                                            <span class="inline-flex px-2 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700">
+                                            Semua Ruangan
+                                        </span>
+                                                                    </td>
+                                <td class="py-4 px-4">
+                                    <span class="text-gray-600">Ujian Akhir Semester</span>
+                                </td>
+                            </tr>
+                                            </tbody>
+                </table>
+            </div>
+                            <div class="mt-4 text-center">
+                    <a href="/admin/blocked-dates" class="text-emerald-600 hover:text-emerald-700 font-medium">
+                        Lihat semua (6 total) →
+                    </a>
+                </div>
+                        </div>
+</div>
+
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-primary text-white py-8 mt-auto hidden md:block">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="text-center md:text-left">
+                    <p class="font-semibold text-lg">Library Booking App PNJ</p>
+                    <p class="text-emerald-100 text-sm mt-1">Sistem Peminjaman Ruangan Perpustakaan</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-emerald-100 text-sm">&copy; 2026 All rights reserved</p>
+                    <p class="text-emerald-100 text-sm mt-1">Politeknik Negeri Jakarta</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- mobile guest checker -->
+            <div class="min-h-dvh bg-black/30 backdrop-blur-md z-50">
+            <div class="bg-white shadow-lg fixed flex justify-center items-center">
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+            </div>
+        </div>
+        <!-- mobile Navigation -->
+    <header
+        class="fixed left-0 top-0 right-0 bg-primary text-white w-full flex items-center justify-between px-6 py-4 z-40 md:hidden">
+
+        <div class="flex items-center gap-2"><img src="/src/logoPinrupus.png" alt="" class="size-8 "> PINRUPUS PNJ</div>
+        <div>
+            <a href="#">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-bell-icon lucide-bell size-6">
+                    <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+                    <path
+                        d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326" />
+                </svg>
+            </a>
+        </div>
+    </header>
+    <nav class="fixed left-0 -bottom-1 right-0 bg-primary text-white md:hidden z-50 rounded-t-4xl py-3 shadow-xl">
+        <div class="flex items-center justify-around w-full px-4">
+                        <!-- beranda -->
+            <a href="/"
+                class="flex flex-col size-16 gap-1.5 text-sm items-center  opacity-70 hover:opacity-100 transition px-4 py-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-home size-6">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                <span>Beranda</span>
+            </a>
+                            <!-- Cari ruangan -->
+                <a href="/rooms" class="flex flex-col gap-1.5 text-sm items-center opacity-70 hover:opacity-100 transition px-4 py-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-search-icon lucide-search size-6">
+                        <path d="m21 21-4.34-4.34" />
+                        <circle cx="11" cy="11" r="8" />
+                    </svg>
+                    <span>Cari</span>
+                </a>
+                <!-- buking -->
+                <a href="/my-bookings"
+                    class="flex flex-col gap-1.5 text-sm items-center opacity-70 hover:opacity-100 transition px-4 py-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-book-open-text-icon lucide-book-open-text size-6">
+                        <path d="M12 7v14" />
+                        <path d="M16 12h2" />
+                        <path d="M16 8h2" />
+                        <path
+                            d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+                        <path d="M6 12h2" />
+                        <path d="M6 8h2" />
+                    </svg>
+                    <span>Booking</span>
+                </a>
+                        <!-- profil -->
+            <a href="/profile"
+                class="flex flex-col gap-1.5 text-sm items-center opacity-70 hover:opacity-100 transition px-4 py-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    class="lucide lucide-user-round-icon lucide-user-round size-6">
+                    <circle cx="12" cy="8" r="5" />
+                    <path d="M20 21a8 8 0 0 0-16 0" />
+                </svg>
+                <span>Profil</span>
+            </a>
+        </div>
+    </nav>
+</body>
+
+</html>
+<script src="src/script.js"></script>
