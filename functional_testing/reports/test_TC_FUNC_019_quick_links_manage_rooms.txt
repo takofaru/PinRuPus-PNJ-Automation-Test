@@ -1,6 +1,0 @@
---- TEST REPORT ---
-Test Name: test_TC_FUNC_019_quick_links_manage_rooms
-Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
-Nilai Aktual: URL Tujuan Akhir: http://localhost:8000/admin/rooms
-Timestamp: 2026-06-13 12:56:05
-Screenshot: screenshots/test_TC_FUNC_019_quick_links_manage_rooms.png

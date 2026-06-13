@@ -1,6 +1,0 @@
---- TEST REPORT ---
-Test Name: test_TC_FUNC_020_visibility_status_pill
-Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
-Nilai Aktual: CSS Classes yang dirender: px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800
-Timestamp: 2026-06-13 12:56:08
-Screenshot: screenshots/test_TC_FUNC_020_visibility_status_pill.png

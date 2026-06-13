@@ -20,12 +20,15 @@ def test_TC_FUNC_006_invalid_update_jam_istirahat(driver, record_property):
     try:
         driver.find_element(By.XPATH, "(//button[@type='submit'])[2]").click()
         time.sleep(2)
+        toast = WebDriverWait(driver, 5).until(
+            EC.presence_of_element_located((By.XPATH, "//*[@id='toast-error']/following-sibling::div//p"))
+        )
     except:
         driver.find_element(By.XPATH, "//button[contains(text(), 'Simpan Pengaturan')]").click()
         time.sleep(2)
     
-    toast = WebDriverWait(driver, 5).until(
-        EC.presence_of_element_located((By.XPATH, "//*[contains(@class, 'toast-error') or contains(text(), 'istirahat')]"))
-    )
+        toast = WebDriverWait(driver, 5).until(
+            EC.presence_of_element_located((By.XPATH, "//*[@id='toast-error']/following-sibling::div//p"))
+        )
     record_property("ekspektasi_nilai", f"Muncul pesan error: {toast.text}")
-    assert "error" in toast.get_attribute("class") or "istirahat" in toast.text.lower()
+    assert "istirahat" in toast.text.lower()

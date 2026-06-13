@@ -10,8 +10,8 @@ def test_TC_FUNC_007_update_hari_operasional(driver, db_connection, record_prope
     driver.get(f"{APP_URL}/admin/settings")
     
     # Hanya mengeklik sabtu dan minggu
-    sabtu = driver.find_element(By.XPATH, "//input[@name='operational_days[]' and @value='Saturday']")
-    minggu = driver.find_element(By.XPATH, "//input[@name='operational_days[]' and @value='Sunday']")
+    sabtu = driver.find_element(By.XPATH, "//input[@name='operating_day_saturday']")
+    minggu = driver.find_element(By.XPATH, "//input[@name='operating_day_sunday']")
     
     if sabtu.is_selected():
         sabtu.click()
@@ -26,9 +26,11 @@ def test_TC_FUNC_007_update_hari_operasional(driver, db_connection, record_prope
         time.sleep(2)
         
     with db_connection.cursor() as cursor:
-        cursor.execute("SELECT setting_value FROM system_settings WHERE setting_key = 'operational_days'")
-        db_days = cursor.fetchone()['setting_value']
+        cursor.execute("SELECT setting_value FROM system_settings WHERE setting_key = 'operating_day_saturday'")
+        db_sabtu = cursor.fetchone()['setting_value']
+        cursor.execute("SELECT setting_value FROM system_settings WHERE setting_key = 'operating_day_sunday'")
+        db_minggu = cursor.fetchone()['setting_value']
         
-    record_property("ekspektasi_nilai", f"Database (Hari Buka): {db_days}")
-    assert "Saturday" not in db_days
-    assert "Sunday" not in db_days
+    record_property("ekspektasi_nilai", f"Database Sabtu: {db_sabtu} | Minggu: {db_minggu}")
+    assert db_sabtu == '0'
+    assert db_minggu == '0'

@@ -1,6 +1,0 @@
---- TEST REPORT ---
-Test Name: test_TC_FUNC_016_akurasi_active_users
-Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
-Nilai Aktual: Widget UI: 7 | Database: 7
-Timestamp: 2026-06-13 12:55:50
-Screenshot: screenshots/test_TC_FUNC_016_akurasi_active_users.png

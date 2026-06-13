@@ -10,8 +10,8 @@ def test_TC_FUNC_008_tambah_blocked_date_umum(driver, db_connection, record_prop
     driver.get(f"{APP_URL}/admin/blocked-dates")
     
     try:
-        driver.find_element(By.NAME, "tanggal_begin").send_keys("2026-08-17")
-        driver.find_element(By.NAME, "tanggal_end").send_keys("2026-08-17")
+        driver.execute_script("document.getElementsByName('tanggal_begin')[0].value = '2026-08-17';")
+        driver.execute_script("document.getElementsByName('tanggal_end')[0].value = '2026-08-17';")
         driver.find_element(By.XPATH, "(//textarea[@name='alasan'])[2]").send_keys("Hari Kemerdekaan Test 008")
         
         driver.find_element(By.XPATH, "//button[contains(.,'Blokir Tanggal')]").click()

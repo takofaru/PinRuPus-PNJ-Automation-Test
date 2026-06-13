@@ -16,8 +16,8 @@ def test_TC_FUNC_009_tambah_blocked_date_spesifik(driver, db_connection, record_
     driver.get(f"{APP_URL}/admin/blocked-dates")
     
     try:
-        driver.find_element(By.NAME, "tanggal_begin").send_keys("2026-08-18")
-        driver.find_element(By.NAME, "tanggal_end").send_keys("2026-08-18")
+        driver.execute_script("document.getElementsByName('tanggal_begin')[0].value = '2026-10-10';")
+        driver.execute_script("document.getElementsByName('tanggal_end')[0].value = '2026-10-10';")
         driver.find_element(By.XPATH, "(//textarea[@name='alasan'])[2]").send_keys("Perbaikan Ruang Diskusi 009")
         
         driver.find_element(By.XPATH, f"//input[@type='checkbox' and @value='{inserted_room_id}']").click()
