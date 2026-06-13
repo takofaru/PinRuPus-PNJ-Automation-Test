@@ -1,11 +1,14 @@
 --- TEST REPORT ---
 Test Name: test_TC_FUNC_013_akurasi_total_ruangan
 Status Kesesuaian: FAILED - Tidak sesuai ekspektasi atau terjadi error.
+Nilai Aktual: Widget UI: 10 | Database: 11
 Detail Error:
-test_TC_FUNC_013.py:15: in test_TC_FUNC_013_akurasi_total_ruangan
-    record_property("ekspektasi_nilai", f"Widget UI: {widget_val} | Database: {db_val}")
-    ^^^^^^^^^^^^^^^
-E   NameError: name 'record_property' is not defined
+test_TC_FUNC_013.py:25: in test_TC_FUNC_013_akurasi_total_ruangan
+    assert str(widget_val).strip() == str(db_val).strip()
+E   AssertionError: assert '10' == '11'
+E     
+E     - 11
+E     + 10
 
-Timestamp: 2026-06-13 12:25:14
+Timestamp: 2026-06-13 12:33:16
 Screenshot: screenshots/test_TC_FUNC_013_akurasi_total_ruangan.png

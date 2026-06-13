@@ -12,6 +12,7 @@ def test_TC_FUNC_011_akurasi_total_booking(driver, db_connection, record_propert
         r_id = cursor.fetchone()['id_ruangan']
         cursor.execute("INSERT INTO booking (user_id, ruangan_id, tanggal_penggunaan_ruang, waktu_mulai, waktu_selesai, tujuan, status) VALUES (%s, %s, '2027-01-01', '10:00', '12:00', 'Test', 'draft')", (u_id, r_id))
         inserted_id = cursor.lastrowid
+    db_connection.commit()
     
     # Reload page
     driver.get(f"{APP_URL}/admin/dashboard")
@@ -23,8 +24,9 @@ def test_TC_FUNC_011_akurasi_total_booking(driver, db_connection, record_propert
         
     record_property("ekspektasi_nilai", f"Widget UI: {widget_val} | Database: {db_val}")
     
-    # Cleanup
+    # Soft Cleanup
     with db_connection.cursor() as cursor:
-        cursor.execute("DELETE FROM booking WHERE id_booking = %s", (inserted_id,))
+        cursor.execute("UPDATE booking SET deleted_at = CURRENT_TIMESTAMP WHERE id_booking = %s", (inserted_id,))
+    db_connection.commit()
     
     assert str(widget_val).strip() == str(db_val).strip()
