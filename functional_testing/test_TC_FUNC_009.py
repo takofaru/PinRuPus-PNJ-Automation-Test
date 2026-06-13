@@ -10,13 +10,19 @@ def test_TC_FUNC_009_tambah_blocked_date_spesifik(driver, db_connection):
     driver.get(f"{APP_URL}/admin/blocked-dates")
     
     try:
-        driver.find_element(By.NAME, "start_date").send_keys("2026-08-18")
-        driver.find_element(By.NAME, "end_date").send_keys("2026-08-18")
-        driver.find_element(By.NAME, "reason").send_keys("Perbaikan Ruang Diskusi")
+        driver.find_element(By.NAME, "tanggal_begin").send_keys("2026-08-18")
+        driver.find_element(By.NAME, "tanggal_end").send_keys("2026-08-18")
+        driver.find_element(By.XPATH, "(//textarea[@name=\'alasan\'])[2]").send_keys("Perbaikan Ruang Diskusi")
         
         driver.find_element(By.XPATH, "//input[@type='checkbox' and @value='1']").click()
         time.sleep(2)
-        driver.find_element(By.XPATH, "//button[contains(text(), 'Blokir')]").click()
+        
+        driver.find_element(By.XPATH, "//button[contains(.,'Blokir Tanggal')]").click()
+        
+        time.sleep(2)
+
+        driver.find_element(By.XPATH, "//button[contains(.,'Ya, Blokir Tanggal')]").click()
+
         time.sleep(2)
         
         with db_connection.cursor() as cursor:

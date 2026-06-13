@@ -13,9 +13,9 @@ def test_TC_FUNC_005_valid_update_jam_istirahat(driver, db_connection):
     break_end = driver.find_element(By.NAME, "break_end_weekday")
     
     break_start.clear()
-    break_start.send_keys("12:00")
+    break_start.send_keys("12:00PM")
     break_end.clear()
-    break_end.send_keys("13:00")
+    break_end.send_keys("01:00AM")
     
     try:
         driver.find_element(By.XPATH, "(//button[@type='submit'])[2]").click()
