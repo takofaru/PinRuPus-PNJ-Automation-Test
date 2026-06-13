@@ -65,10 +65,26 @@ def report_generator(request, driver):
     except Exception as e:
         screenshot_path = f"Gagal mengambil screenshot: {e}"
         
+    # Menangkap status akhir eksekusi (Pass/Fail)
+    if hasattr(request.node, 'rep_call'):
+        if request.node.rep_call.passed:
+            status = "PASSED - Sesuai dengan ekspektasi di test case."
+        elif request.node.rep_call.failed:
+            status = "FAILED - Tidak sesuai ekspektasi atau terjadi error."
+            error_msg = str(request.node.rep_call.longrepr)
+        else:
+            status = "SKIPPED"
+    else:
+        # Bila gagal di tahap setup (misal login gagal total)
+        status = "ERROR - Gagal pada tahap inisialisasi/setup test."
+
     report_path = f"reports/{test_name}.txt"
     with open(report_path, "w", encoding="utf-8") as f:
         f.write(f"--- TEST REPORT ---\n")
         f.write(f"Test Name: {test_name}\n")
+        f.write(f"Status Kesesuaian: {status}\n")
+        if 'error_msg' in locals():
+            f.write(f"Detail Error:\n{error_msg}\n\n")
         f.write(f"Timestamp: {time.strftime('%Y-%m-%d %H:%M:%S')}\n")
         f.write(f"Screenshot: {screenshot_path}\n")
 
