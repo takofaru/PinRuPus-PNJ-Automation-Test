@@ -83,6 +83,9 @@ def report_generator(request, driver):
         f.write(f"--- TEST REPORT ---\n")
         f.write(f"Test Name: {test_name}\n")
         f.write(f"Status Kesesuaian: {status}\n")
+        for prop in request.node.user_properties:
+            if prop[0] == 'ekspektasi_nilai':
+                f.write(f"Nilai Aktual: {prop[1]}\n")
         if 'error_msg' in locals():
             f.write(f"Detail Error:\n{error_msg}\n\n")
         f.write(f"Timestamp: {time.strftime('%Y-%m-%d %H:%M:%S')}\n")

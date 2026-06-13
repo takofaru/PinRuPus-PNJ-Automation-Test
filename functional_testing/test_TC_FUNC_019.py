@@ -13,4 +13,5 @@ def test_TC_FUNC_019_quick_links_manage_rooms(driver):
     link.click()
     
     time.sleep(2)
+    record_property("ekspektasi_nilai", f"URL Tujuan Akhir: {driver.current_url}")
     assert "/admin/rooms" in driver.current_url

@@ -12,4 +12,5 @@ def test_TC_FUNC_012_akurasi_completed_booking(driver, db_connection):
         cursor.execute("SELECT COUNT(*) as total FROM booking WHERE status='completed' AND deleted_at IS NULL")
         db_val = cursor.fetchone()['total']
         
+    record_property("ekspektasi_nilai", f"Widget UI: {widget_val} | Database: {db_val}")
     assert str(widget_val).strip() == str(db_val).strip()

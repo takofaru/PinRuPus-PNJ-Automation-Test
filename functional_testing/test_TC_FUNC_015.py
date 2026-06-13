@@ -12,4 +12,5 @@ def test_TC_FUNC_015_akurasi_total_users(driver, db_connection):
         cursor.execute("SELECT COUNT(*) as total FROM users")
         db_val = cursor.fetchone()['total']
         
+    record_property("ekspektasi_nilai", f"Widget UI: {widget_val} | Database: {db_val}")
     assert str(widget_val).strip() == str(db_val).strip()

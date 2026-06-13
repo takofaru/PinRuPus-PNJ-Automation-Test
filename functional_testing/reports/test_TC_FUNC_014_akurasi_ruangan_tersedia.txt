@@ -1,5 +1,5 @@
 --- TEST REPORT ---
 Test Name: test_TC_FUNC_014_akurasi_ruangan_tersedia
 Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
-Timestamp: 2026-06-13 12:17:31
+Timestamp: 2026-06-13 12:20:14
 Screenshot: screenshots/test_TC_FUNC_014_akurasi_ruangan_tersedia.png
