@@ -13,14 +13,14 @@ def test_TC_FUNC_007_valid_update_hari_operasional(driver, db_connection):
         cb_sat = driver.find_element(By.NAME, "operating_day_saturday")
         if cb_sat.is_selected():
             cb_sat.click()
-        time.sleep(2)
+            time.sleep(2)
             
         try:
             driver.find_element(By.XPATH, "(//button[@type='submit'])[2]").click()
-        time.sleep(2)
+            time.sleep(2)
         except:
             driver.find_element(By.XPATH, "//button[contains(text(), 'Simpan Pengaturan')]").click()
-        time.sleep(2)
+            time.sleep(2)
             
         with db_connection.cursor() as cursor:
             cursor.execute("SELECT setting_value FROM system_settings WHERE setting_key = 'operating_day_saturday'")
