@@ -4,7 +4,7 @@ from selenium.webdriver.common.by import By
 APP_URL = "http://localhost:8000"
 
 def test_TC_FUNC_016_akurasi_active_users(driver, db_connection):
-    driver.get(f"{APP_URL}/admin/dashboard")
+    driver.get(f"{APP_URL}/admin")
     
     widget_val = driver.find_element(By.XPATH, "//p[text()='Active' and contains(@class, 'cyan')]/following-sibling::p").text
     

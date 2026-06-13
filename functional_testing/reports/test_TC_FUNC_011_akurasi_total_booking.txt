@@ -1,0 +1,138 @@
+--- TEST REPORT ---
+Test Name: test_TC_FUNC_011_akurasi_total_booking
+Status Kesesuaian: FAILED - Tidak sesuai ekspektasi atau terjadi error.
+Detail Error:
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="87a9050123981f4bc9bf778f9d6e85fa")>
+db_connection = <pymysql.connections.Connection object at 0x7f735b933620>
+
+    def test_TC_FUNC_011_akurasi_total_booking(driver, db_connection):
+        driver.get(f"{APP_URL}/admin/dashboard")
+    
+>       widget_val = driver.find_element(By.XPATH, "//p[text()='Total Booking']/following-sibling::p").text
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test_TC_FUNC_011.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+.venv/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py:868: in find_element
+    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py:468: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x7f735b3a9be0>
+response = {'status': 404, 'value': '{"value":{"error":"no such element","message":"no such element: Unable to locate element: {\...\\n#14 0x55eda4214dc5 \\u003Cunknown>\\n#15 0x55eda4226e1e \\u003Cunknown>\\n#16 0x7f2253894480 \\u003Cunknown>\\n"}}'}
+
+    def check_response(self, response: dict[str, Any]) -> None:
+        """Check that a JSON response from the WebDriver does not have an error.
+    
+        Args:
+            response: The JSON response from the WebDriver server as a dictionary
+                object.
+    
+        Raises:
+            WebDriverException: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                try:
+                    value = json.loads(value_json)
+                    if isinstance(value, dict):
+                        if len(value) == 1:
+                            value = value["value"]
+                        status = value.get("error", None)
+                        if not status:
+                            status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                            message = value.get("value") or value.get("message")
+                            if not isinstance(message, str):
+                                value = message
+                                message = message.get("message") if isinstance(message, dict) else None
+                        else:
+                            message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response["value"]
+        if isinstance(value, str):
+            raise exception_class(value)
+        if message == "" and "message" in value:
+            message = value["message"]
+    
+        screen = None  # type: ignore[assignment]
+        if "screen" in value:
+            screen = value["screen"]
+    
+        stacktrace = None
+        st_value = value.get("stackTrace") or value.get("stacktrace")
+        if st_value:
+            if isinstance(st_value, str):
+                stacktrace = st_value.split("\n")
+            else:
+                stacktrace = []
+                try:
+                    for frame in st_value:
+                        line = frame.get("lineNumber", "")
+                        file = frame.get("fileName", "<anonymous>")
+                        if line:
+                            file = f"{file}:{line}"
+                        meth = frame.get("methodName", "<anonymous>")
+                        if "className" in frame:
+                            meth = f"{frame['className']}.{meth}"
+                        msg = "    at %s (%s)"
+                        msg = msg % (meth, file)
+                        stacktrace.append(msg)
+                except TypeError:
+                    pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if "data" in value:
+                alert_text = value["data"].get("text")
+            elif "alert" in value:
+                alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)
+>       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"xpath","selector":"//p[text()='Total Booking']/following-sibling::p"}
+E         (Session info: chrome=149.0.7827.115); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
+E       Stacktrace:
+E       #0 0x55eda422829a <unknown>
+E       #1 0x55eda3c0a449 <unknown>
+E       #2 0x55eda3c5ebaf <unknown>
+E       #3 0x55eda3c5ee01 <unknown>
+E       #4 0x55eda3ca9ae4 <unknown>
+E       #5 0x55eda3ca6cbf <unknown>
+E       #6 0x55eda3c52132 <unknown>
+E       #7 0x55eda3c52f41 <unknown>
+E       #8 0x55eda41ee737 <unknown>
+E       #9 0x55eda41ecf39 <unknown>
+E       #10 0x55eda41d7c26 <unknown>
+E       #11 0x55eda41edada <unknown>
+E       #12 0x55eda41bfbd0 <unknown>
+E       #13 0x55eda4214c28 <unknown>
+E       #14 0x55eda4214dc5 <unknown>
+E       #15 0x55eda4226e1e <unknown>
+E       #16 0x7f2253894480 <unknown>
+
+.venv/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py:232: NoSuchElementException
+
+Timestamp: 2026-06-13 12:08:56
+Screenshot: screenshots/test_TC_FUNC_011_akurasi_total_booking.png
