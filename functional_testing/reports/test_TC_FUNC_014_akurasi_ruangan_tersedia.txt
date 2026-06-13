@@ -1,6 +1,6 @@
 --- TEST REPORT ---
 Test Name: test_TC_FUNC_014_akurasi_ruangan_tersedia
 Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
-Nilai Aktual: Jumlah Ruangan Tersedia di UI: 10
-Timestamp: 2026-06-13 12:38:50
+Nilai Aktual: Jumlah Ruangan Tersedia di UI: 9
+Timestamp: 2026-06-13 12:55:43
 Screenshot: screenshots/test_TC_FUNC_014_akurasi_ruangan_tersedia.png

@@ -2,5 +2,5 @@
 Test Name: test_TC_FUNC_018_render_recent_bookings
 Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
 Nilai Aktual: Jumlah Baris Render: 10 (Maks: 10)
-Timestamp: 2026-06-13 12:39:05
+Timestamp: 2026-06-13 12:55:58
 Screenshot: screenshots/test_TC_FUNC_018_render_recent_bookings.png

@@ -2,5 +2,5 @@
 Test Name: test_TC_FUNC_011_akurasi_total_booking
 Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
 Nilai Aktual: Widget UI: 103 | Database: 103
-Timestamp: 2026-06-13 12:38:38
+Timestamp: 2026-06-13 12:55:32
 Screenshot: screenshots/test_TC_FUNC_011_akurasi_total_booking.png

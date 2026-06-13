@@ -1,40 +1,6 @@
 --- TEST REPORT ---
 Test Name: test_TC_FUNC_016_akurasi_active_users
-Status Kesesuaian: FAILED - Tidak sesuai ekspektasi atau terjadi error.
-Nilai Aktual: Widget UI: 8 | Database: 7
-Detail Error:
-driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="019c5270400df8095a242e88a5b1713d")>
-db_connection = <pymysql.connections.Connection object at 0x7f469a6b78c0>
-record_property = <function record_property.<locals>.append_property at 0x7f4699f9d640>
-
-    def test_TC_FUNC_016_akurasi_active_users(driver, db_connection, record_property):
-        # Seeding
-        with db_connection.cursor() as cursor:
-            cursor.execute("INSERT INTO users (id_role, nama, email, password, status) VALUES (3, 'Dummy User', 'dummy16@test.com', 'pass', 'active')")
-            inserted_id = cursor.lastrowid
-        db_connection.commit()
-    
-        driver.get(f"{APP_URL}/admin")
-        widget_val = driver.find_element(By.XPATH, "//p[text()='Active' and contains(@class, 'cyan')]/following-sibling::p").text
-    
-        with db_connection.cursor() as cursor:
-            cursor.execute("SELECT COUNT(*) as total FROM users WHERE status='active' AND deleted_at IS NULL")
-            db_val = cursor.fetchone()['total']
-    
-        record_property("ekspektasi_nilai", f"Widget UI: {widget_val} | Database: {db_val}")
-    
-        # Soft Cleanup
-        with db_connection.cursor() as cursor:
-            cursor.execute("UPDATE users SET deleted_at = CURRENT_TIMESTAMP WHERE id_user = %s", (inserted_id,))
-        db_connection.commit()
-    
->       assert str(widget_val).strip() == str(db_val).strip()
-E       AssertionError: assert '8' == '7'
-E         
-E         [0m[91m- 7[39;49;00m[90m[39;49;00m
-E         [92m+ 8[39;49;00m[90m[39;49;00m
-
-test_TC_FUNC_016.py:27: AssertionError
-
-Timestamp: 2026-06-13 12:38:57
+Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
+Nilai Aktual: Widget UI: 7 | Database: 7
+Timestamp: 2026-06-13 12:55:50
 Screenshot: screenshots/test_TC_FUNC_016_akurasi_active_users.png

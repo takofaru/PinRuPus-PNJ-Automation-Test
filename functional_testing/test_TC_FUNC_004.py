@@ -6,7 +6,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 APP_URL = "http://localhost:8000"
 
-def test_TC_FUNC_004_invalid_update_durasi(driver):
+def test_TC_FUNC_004_invalid_update_durasi(driver, record_property):
     driver.get(f"{APP_URL}/admin/settings")
     
     min_dur = driver.find_element(By.NAME, "min_booking_duration")
@@ -25,5 +25,7 @@ def test_TC_FUNC_004_invalid_update_durasi(driver):
         time.sleep(2)
     
     toast = WebDriverWait(driver, 5).until(
-        EC.presence_of_element_located((By.XPATH, "//*[contains(@class, 'toast-error') or contains(text(), 'Durasi')]"))
+        EC.presence_of_element_located((By.XPATH, "//*[contains(@class, 'toast-error') or contains(text(), 'durasi')]"))
     )
+    record_property("ekspektasi_nilai", f"Muncul pesan error: {toast.text}")
+    assert "error" in toast.get_attribute("class") or "durasi" in toast.text.lower()

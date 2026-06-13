@@ -6,7 +6,7 @@ from selenium.webdriver.support import expected_conditions as EC
 
 APP_URL = "http://localhost:8000"
 
-def test_TC_FUNC_006_invalid_update_jam_istirahat(driver):
+def test_TC_FUNC_006_invalid_update_jam_istirahat(driver, record_property):
     driver.get(f"{APP_URL}/admin/settings")
     
     break_start = driver.find_element(By.NAME, "break_start_weekday")
@@ -15,7 +15,7 @@ def test_TC_FUNC_006_invalid_update_jam_istirahat(driver):
     break_start.clear()
     break_start.send_keys("01:00PM")
     break_end.clear()
-    break_end.send_keys("12:00AM")
+    break_end.send_keys("12:00PM")
     
     try:
         driver.find_element(By.XPATH, "(//button[@type='submit'])[2]").click()
@@ -25,5 +25,7 @@ def test_TC_FUNC_006_invalid_update_jam_istirahat(driver):
         time.sleep(2)
     
     toast = WebDriverWait(driver, 5).until(
-        EC.presence_of_element_located((By.XPATH, "//*[contains(@class, 'toast-error') or contains(text(), 'setelah')]"))
+        EC.presence_of_element_located((By.XPATH, "//*[contains(@class, 'toast-error') or contains(text(), 'istirahat')]"))
     )
+    record_property("ekspektasi_nilai", f"Muncul pesan error: {toast.text}")
+    assert "error" in toast.get_attribute("class") or "istirahat" in toast.text.lower()

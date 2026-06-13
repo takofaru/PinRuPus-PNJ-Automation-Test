@@ -2,5 +2,5 @@
 Test Name: test_TC_FUNC_013_akurasi_total_ruangan
 Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
 Nilai Aktual: Widget UI: 11 | Database: 11
-Timestamp: 2026-06-13 12:38:46
+Timestamp: 2026-06-13 12:55:40
 Screenshot: screenshots/test_TC_FUNC_013_akurasi_total_ruangan.png
