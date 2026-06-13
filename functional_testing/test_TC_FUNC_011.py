@@ -15,7 +15,7 @@ def test_TC_FUNC_011_akurasi_total_booking(driver, db_connection, record_propert
     db_connection.commit()
     
     # Reload page
-    driver.get(f"{APP_URL}/admin/dashboard")
+    driver.get(f"{APP_URL}/admin")
     widget_val = driver.find_element(By.XPATH, "//p[text()='Total Booking']/following-sibling::p").text
     
     with db_connection.cursor() as cursor:
@@ -26,7 +26,10 @@ def test_TC_FUNC_011_akurasi_total_booking(driver, db_connection, record_propert
     
     # Soft Cleanup
     with db_connection.cursor() as cursor:
-        cursor.execute("UPDATE booking SET deleted_at = CURRENT_TIMESTAMP WHERE id_booking = %s", (inserted_id,))
+        cursor.execute("SET FOREIGN_KEY_CHECKS=0")
+        cursor.execute("DELETE FROM booking WHERE id_booking = %s", (inserted_id,))
+        cursor.execute("DELETE FROM booking_logs WHERE booking_id = %s", (inserted_id,))
+        cursor.execute("SET FOREIGN_KEY_CHECKS=1")
     db_connection.commit()
     
     assert str(widget_val).strip() == str(db_val).strip()

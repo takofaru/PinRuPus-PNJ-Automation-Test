@@ -10,7 +10,7 @@ def test_TC_FUNC_015_akurasi_total_users(driver, db_connection, record_property)
         inserted_id = cursor.lastrowid
     db_connection.commit()
         
-    driver.get(f"{APP_URL}/admin/dashboard")
+    driver.get(f"{APP_URL}/admin")
     widget_val = driver.find_element(By.XPATH, "//p[text()='Total' and contains(@class, 'teal')]/following-sibling::p").text
     
     with db_connection.cursor() as cursor:
@@ -21,7 +21,10 @@ def test_TC_FUNC_015_akurasi_total_users(driver, db_connection, record_property)
     
     # Soft Cleanup
     with db_connection.cursor() as cursor:
-        cursor.execute("UPDATE users SET deleted_at = CURRENT_TIMESTAMP WHERE id_user = %s", (inserted_id,))
+        cursor.execute("SET FOREIGN_KEY_CHECKS=0")
+        cursor.execute("DELETE FROM users WHERE id_user = %s", (inserted_id,))
+        cursor.execute("DELETE FROM user_logs WHERE user_id = %s", (inserted_id,))
+        cursor.execute("SET FOREIGN_KEY_CHECKS=1")
     db_connection.commit()
         
     assert str(widget_val).strip() == str(db_val).strip()
