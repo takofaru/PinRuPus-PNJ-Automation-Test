@@ -18,11 +18,11 @@ def test_TC_FUNC_008_tambah_blocked_date_umum(driver, db_connection):
         time.sleep(2)
         
         with db_connection.cursor() as cursor:
-            cursor.execute("SELECT id, reason, room_id FROM blocked_dates ORDER BY id DESC LIMIT 1")
+            cursor.execute("SELECT id_blocked_date, reason, ruangan_id FROM blocked_dates ORDER BY id_blocked_date DESC LIMIT 1")
             record = cursor.fetchone()
             
         assert record is not None
         assert record['reason'] == "Hari Kemerdekaan"
-        assert record['room_id'] is None
+        assert record['ruangan_id'] is None
     except Exception as e:
         print("Struktur form Blocked Dates tidak sesuai:", e)

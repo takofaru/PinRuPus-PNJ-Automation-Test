@@ -10,18 +10,18 @@ def test_TC_FUNC_010_hapus_blocked_date(driver, db_connection):
     driver.get(f"{APP_URL}/admin/blocked-dates")
     
     with db_connection.cursor() as cursor:
-        cursor.execute("SELECT id FROM blocked_dates ORDER BY id DESC LIMIT 1")
+        cursor.execute("SELECT id_blocked_date FROM blocked_dates ORDER BY id_blocked_date DESC LIMIT 1")
         record = cursor.fetchone()
         
     if record:
-        target_id = record['id']
+        target_id = record['id_blocked_date']
         try:
-            delete_btn = driver.find_element(By.XPATH, f"//form[contains(@action, '/admin/blocked-dates/delete/{target_id}')]//button")
+            delete_btn = driver.find_element(By.XPATH, f"//form[@action='/admin/blocked-dates/delete'][.//input[@name='blocked_date_id' and @value='{target_id}']]//button")
             delete_btn.click()
             time.sleep(2)
             
             with db_connection.cursor() as cursor:
-                cursor.execute("SELECT id FROM blocked_dates WHERE id = %s", (target_id,))
+                cursor.execute("SELECT id_blocked_date FROM blocked_dates WHERE id_blocked_date = %s", (target_id,))
                 deleted_record = cursor.fetchone()
                 
             assert deleted_record is None

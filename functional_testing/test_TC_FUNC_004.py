@@ -25,5 +25,5 @@ def test_TC_FUNC_004_invalid_update_durasi(driver):
         time.sleep(2)
     
     toast = WebDriverWait(driver, 5).until(
-        EC.presence_of_element_located((By.XPATH, "//*[contains(@class, 'toast-error') or contains(text(), 'durasi')]"))
+        EC.presence_of_element_located((By.XPATH, "//*[contains(@class, 'toast-error') or contains(text(), 'Durasi')]"))
     )

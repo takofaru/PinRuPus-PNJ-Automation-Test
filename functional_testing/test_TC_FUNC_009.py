@@ -20,10 +20,10 @@ def test_TC_FUNC_009_tambah_blocked_date_spesifik(driver, db_connection):
         time.sleep(2)
         
         with db_connection.cursor() as cursor:
-            cursor.execute("SELECT id, reason, room_id FROM blocked_dates ORDER BY id DESC LIMIT 1")
+            cursor.execute("SELECT id_blocked_date, reason, ruangan_id FROM blocked_dates ORDER BY id_blocked_date DESC LIMIT 1")
             record = cursor.fetchone()
             
         assert "Perbaikan" in record['reason']
-        assert str(record['room_id']) == "1"
+        assert str(record['ruangan_id']) == "1"
     except Exception as e:
         print("Checkbox ruangan tidak ditemukan:", e)
