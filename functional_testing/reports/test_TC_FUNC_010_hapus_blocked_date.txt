@@ -1,4 +1,22 @@
 --- TEST REPORT ---
 Test Name: test_TC_FUNC_010_hapus_blocked_date
-Timestamp: 2026-06-13 11:21:06
-Screenshot: screenshots/test_TC_FUNC_010_hapus_blocked_date.png
+Timestamp: 2026-06-13 11:26:02
+Screenshot: Gagal mengambil screenshot: Alert Text: Yakin ingin menghapus blokir ini?
+Message: unexpected alert open: {Alert text : Yakin ingin menghapus blokir ini?}
+  (Session info: chrome=149.0.7827.115)
+Stacktrace:
+#0 0x556210c9129a <unknown>
+#1 0x556210673449 <unknown>
+#2 0x5562107106bb <unknown>
+#3 0x5562106bb132 <unknown>
+#4 0x5562106bbf41 <unknown>
+#5 0x556210c57737 <unknown>
+#6 0x556210c55f39 <unknown>
+#7 0x556210c40c26 <unknown>
+#8 0x556210c56ada <unknown>
+#9 0x556210c28bd0 <unknown>
+#10 0x556210c7dc28 <unknown>
+#11 0x556210c7ddc5 <unknown>
+#12 0x556210c8fe1e <unknown>
+#13 0x7ff3bde94480 <unknown>
+
