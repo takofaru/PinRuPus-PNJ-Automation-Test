@@ -1,5 +1,11 @@
 --- TEST REPORT ---
 Test Name: test_TC_FUNC_017_akurasi_pending_users
-Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
-Timestamp: 2026-06-13 12:20:25
+Status Kesesuaian: FAILED - Tidak sesuai ekspektasi atau terjadi error.
+Detail Error:
+test_TC_FUNC_017.py:15: in test_TC_FUNC_017_akurasi_pending_users
+    record_property("ekspektasi_nilai", f"Widget UI: {widget_val} | Database: {db_val}")
+    ^^^^^^^^^^^^^^^
+E   NameError: name 'record_property' is not defined
+
+Timestamp: 2026-06-13 12:25:29
 Screenshot: screenshots/test_TC_FUNC_017_akurasi_pending_users.png

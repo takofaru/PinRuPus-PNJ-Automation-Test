@@ -3,9 +3,8 @@ from selenium.webdriver.common.by import By
 
 APP_URL = "http://localhost:8000"
 
-def test_TC_FUNC_020_visibility_status_pill(driver):
-    driver.get(f"{APP_URL}/admin")
-    
+def test_TC_FUNC_020_visibility_status_pill(driver, record_property):
+    driver.get(f"{APP_URL}/admin/dashboard")
     try:
         completed_pill = driver.find_element(By.XPATH, "//tbody//span[contains(text(), 'Completed')]")
         classes = completed_pill.get_attribute("class")

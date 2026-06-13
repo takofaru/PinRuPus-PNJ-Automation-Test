@@ -1,5 +1,11 @@
 --- TEST REPORT ---
 Test Name: test_TC_FUNC_018_render_recent_bookings
-Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
-Timestamp: 2026-06-13 12:20:29
+Status Kesesuaian: FAILED - Tidak sesuai ekspektasi atau terjadi error.
+Detail Error:
+test_TC_FUNC_018.py:12: in test_TC_FUNC_018_render_recent_bookings
+    record_property("ekspektasi_nilai", f"Jumlah Baris Render: {len(rows)} (Maks: 10)")
+    ^^^^^^^^^^^^^^^
+E   NameError: name 'record_property' is not defined
+
+Timestamp: 2026-06-13 12:25:33
 Screenshot: screenshots/test_TC_FUNC_018_render_recent_bookings.png

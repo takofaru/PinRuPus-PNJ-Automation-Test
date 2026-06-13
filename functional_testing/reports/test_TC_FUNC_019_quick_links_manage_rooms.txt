@@ -1,5 +1,11 @@
 --- TEST REPORT ---
 Test Name: test_TC_FUNC_019_quick_links_manage_rooms
-Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
-Timestamp: 2026-06-13 12:20:36
+Status Kesesuaian: FAILED - Tidak sesuai ekspektasi atau terjadi error.
+Detail Error:
+test_TC_FUNC_019.py:16: in test_TC_FUNC_019_quick_links_manage_rooms
+    record_property("ekspektasi_nilai", f"URL Tujuan Akhir: {driver.current_url}")
+    ^^^^^^^^^^^^^^^
+E   NameError: name 'record_property' is not defined
+
+Timestamp: 2026-06-13 12:25:39
 Screenshot: screenshots/test_TC_FUNC_019_quick_links_manage_rooms.png
