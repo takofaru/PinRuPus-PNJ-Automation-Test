@@ -4,7 +4,7 @@ from selenium.webdriver.common.by import By
 APP_URL = "http://localhost:8000"
 
 def test_TC_FUNC_017_akurasi_pending_users(driver, db_connection):
-    driver.get(f"{APP_URL}/admin/dashboard")
+    driver.get(f"{APP_URL}/admin")
     
     widget_val = driver.find_element(By.XPATH, "//p[text()='Pending' and contains(@class, 'amber')]/following-sibling::p").text
     

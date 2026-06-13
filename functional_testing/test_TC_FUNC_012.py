@@ -9,7 +9,7 @@ def test_TC_FUNC_012_akurasi_completed_booking(driver, db_connection):
     widget_val = driver.find_element(By.XPATH, "//p[text()='Completed']/following-sibling::p").text
     
     with db_connection.cursor() as cursor:
-        cursor.execute("SELECT COUNT(*) as total FROM bookings WHERE status='completed' AND deleted_at IS NULL")
+        cursor.execute("SELECT COUNT(*) as total FROM booking WHERE status='completed' AND deleted_at IS NULL")
         db_val = cursor.fetchone()['total']
         
     assert str(widget_val).strip() == str(db_val).strip()

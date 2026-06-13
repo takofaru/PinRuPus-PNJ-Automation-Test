@@ -2,137 +2,57 @@
 Test Name: test_TC_FUNC_012_akurasi_completed_booking
 Status Kesesuaian: FAILED - Tidak sesuai ekspektasi atau terjadi error.
 Detail Error:
-driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="134d820d46abdb020f6ddf82789a8da5")>
-db_connection = <pymysql.connections.Connection object at 0x7f74cd84f620>
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="1355f776f7307aa3357c35b8cae94595")>
+db_connection = <pymysql.connections.Connection object at 0x7f18206578c0>
 
     def test_TC_FUNC_012_akurasi_completed_booking(driver, db_connection):
-        driver.get(f"{APP_URL}/admin/dashboard")
+        driver.get(f"{APP_URL}/admin")
     
->       widget_val = driver.find_element(By.XPATH, "//p[text()='Completed']/following-sibling::p").text
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        widget_val = driver.find_element(By.XPATH, "//p[text()='Completed']/following-sibling::p").text
+    
+        with db_connection.cursor() as cursor:
+>           cursor.execute("SELECT COUNT(*) as total FROM bookings WHERE status='completed' AND deleted_at IS NULL")
 
-test_TC_FUNC_012.py:9: 
+test_TC_FUNC_012.py:12: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-.venv/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py:868: in find_element
-    return self.execute(Command.FIND_ELEMENT, {"using": by, "value": value})["value"]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-.venv/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py:468: in execute
-    self.error_handler.check_response(response)
+.venv/lib/python3.14/site-packages/pymysql/cursors.py:159: in execute
+    result = self._query(query)
+             ^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pymysql/cursors.py:330: in _query
+    conn.query(q)
+.venv/lib/python3.14/site-packages/pymysql/connections.py:582: in query
+    self._affected_rows = self._read_query_result(unbuffered=unbuffered)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pymysql/connections.py:847: in _read_query_result
+    result.read()
+.venv/lib/python3.14/site-packages/pymysql/connections.py:1245: in read
+    first_packet = self.connection._read_packet()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/pymysql/connections.py:803: in _read_packet
+    packet.raise_for_error()
+.venv/lib/python3.14/site-packages/pymysql/protocol.py:219: in raise_for_error
+    err.raise_mysql_exception(self._data)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x7f74cd2bdbe0>
-response = {'status': 404, 'value': '{"value":{"error":"no such element","message":"no such element: Unable to locate element: {\...\\n#14 0x55b819b11dc5 \\u003Cunknown>\\n#15 0x55b819b23e1e \\u003Cunknown>\\n#16 0x7f2f4e494480 \\u003Cunknown>\\n"}}'}
+data = b"\xffz\x04#42S02Table 'library_booking_app.bookings' doesn't exist"
 
-    def check_response(self, response: dict[str, Any]) -> None:
-        """Check that a JSON response from the WebDriver does not have an error.
-    
-        Args:
-            response: The JSON response from the WebDriver server as a dictionary
-                object.
-    
-        Raises:
-            WebDriverException: If the response contains an error message.
-        """
-        status = response.get("status", None)
-        if not status or status == ErrorCode.SUCCESS:
-            return
-        value = None
-        message = response.get("message", "")
-        screen: str = response.get("screen", "")
-        stacktrace = None
-        if isinstance(status, int):
-            value_json = response.get("value", None)
-            if value_json and isinstance(value_json, str):
-                try:
-                    value = json.loads(value_json)
-                    if isinstance(value, dict):
-                        if len(value) == 1:
-                            value = value["value"]
-                        status = value.get("error", None)
-                        if not status:
-                            status = value.get("status", ErrorCode.UNKNOWN_ERROR)
-                            message = value.get("value") or value.get("message")
-                            if not isinstance(message, str):
-                                value = message
-                                message = message.get("message") if isinstance(message, dict) else None
-                        else:
-                            message = value.get("message", None)
-                except ValueError:
-                    pass
-    
-        exception_class: type[WebDriverException]
-        e = ErrorCode()
-        error_codes = [item for item in dir(e) if not item.startswith("__")]
-        for error_code in error_codes:
-            error_info = getattr(ErrorCode, error_code)
-            if isinstance(error_info, list) and status in error_info:
-                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
-                break
+    def raise_mysql_exception(data):
+        errno = struct.unpack("<h", data[1:3])[0]
+        # https://dev.mysql.com/doc/dev/mysql-server/latest/page_protocol_basic_err_packet.html
+        # Error packet has optional sqlstate that is 5 bytes and starts with '#'.
+        sqlstate = None
+        if data[3] == 0x23:  # '#'
+            sqlstate = data[4:9].decode()
+            errval = data[9:].decode("utf-8", "replace")
         else:
-            exception_class = WebDriverException
-    
-        if not value:
-            value = response["value"]
-        if isinstance(value, str):
-            raise exception_class(value)
-        if message == "" and "message" in value:
-            message = value["message"]
-    
-        screen = None  # type: ignore[assignment]
-        if "screen" in value:
-            screen = value["screen"]
-    
-        stacktrace = None
-        st_value = value.get("stackTrace") or value.get("stacktrace")
-        if st_value:
-            if isinstance(st_value, str):
-                stacktrace = st_value.split("\n")
-            else:
-                stacktrace = []
-                try:
-                    for frame in st_value:
-                        line = frame.get("lineNumber", "")
-                        file = frame.get("fileName", "<anonymous>")
-                        if line:
-                            file = f"{file}:{line}"
-                        meth = frame.get("methodName", "<anonymous>")
-                        if "className" in frame:
-                            meth = f"{frame['className']}.{meth}"
-                        msg = "    at %s (%s)"
-                        msg = msg % (meth, file)
-                        stacktrace.append(msg)
-                except TypeError:
-                    pass
-        if exception_class == UnexpectedAlertPresentException:
-            alert_text = None
-            if "data" in value:
-                alert_text = value["data"].get("text")
-            elif "alert" in value:
-                alert_text = value["alert"].get("text")
-            raise exception_class(message, screen, stacktrace, alert_text)
->       raise exception_class(message, screen, stacktrace)
-E       selenium.common.exceptions.NoSuchElementException: Message: no such element: Unable to locate element: {"method":"xpath","selector":"//p[text()='Completed']/following-sibling::p"}
-E         (Session info: chrome=149.0.7827.115); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception
-E       Stacktrace:
-E       #0 0x55b819b2529a <unknown>
-E       #1 0x55b819507449 <unknown>
-E       #2 0x55b81955bbaf <unknown>
-E       #3 0x55b81955be01 <unknown>
-E       #4 0x55b8195a6ae4 <unknown>
-E       #5 0x55b8195a3cbf <unknown>
-E       #6 0x55b81954f132 <unknown>
-E       #7 0x55b81954ff41 <unknown>
-E       #8 0x55b819aeb737 <unknown>
-E       #9 0x55b819ae9f39 <unknown>
-E       #10 0x55b819ad4c26 <unknown>
-E       #11 0x55b819aeaada <unknown>
-E       #12 0x55b819abcbd0 <unknown>
-E       #13 0x55b819b11c28 <unknown>
-E       #14 0x55b819b11dc5 <unknown>
-E       #15 0x55b819b23e1e <unknown>
-E       #16 0x7f2f4e494480 <unknown>
+            errval = data[3:].decode("utf-8", "replace")
+        errorclass = error_map.get(errno)
+        if errorclass is None:
+            errorclass = InternalError if errno < 1000 else OperationalError
+>       raise errorclass(errno, errval, sqlstate=sqlstate)
+E       pymysql.err.ProgrammingError: (1146, "Table 'library_booking_app.bookings' doesn't exist")
 
-.venv/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py:232: NoSuchElementException
+.venv/lib/python3.14/site-packages/pymysql/err.py:154: ProgrammingError
 
-Timestamp: 2026-06-13 12:11:46
+Timestamp: 2026-06-13 12:17:24
 Screenshot: screenshots/test_TC_FUNC_012_akurasi_completed_booking.png

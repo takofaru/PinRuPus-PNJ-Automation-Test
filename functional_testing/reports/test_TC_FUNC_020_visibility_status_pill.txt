@@ -1,0 +1,5 @@
+--- TEST REPORT ---
+Test Name: test_TC_FUNC_020_visibility_status_pill
+Status Kesesuaian: PASSED - Sesuai dengan ekspektasi di test case.
+Timestamp: 2026-06-13 12:17:55
+Screenshot: screenshots/test_TC_FUNC_020_visibility_status_pill.png

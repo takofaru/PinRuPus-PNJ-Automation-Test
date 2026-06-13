@@ -9,7 +9,7 @@ def test_TC_FUNC_015_akurasi_total_users(driver, db_connection):
     widget_val = driver.find_element(By.XPATH, "//p[text()='Total' and contains(@class, 'teal')]/following-sibling::p").text
     
     with db_connection.cursor() as cursor:
-        cursor.execute("SELECT COUNT(*) as total FROM users WHERE role='user'")
+        cursor.execute("SELECT COUNT(*) as total FROM users")
         db_val = cursor.fetchone()['total']
         
     assert str(widget_val).strip() == str(db_val).strip()
