@@ -1,4 +1,5 @@
 import pytest
+import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -12,14 +13,16 @@ def test_TC_FUNC_002_invalid_update_jam_tutup(driver, db_connection):
     jam_tutup_input = driver.find_element(By.NAME, "library_close_time")
     
     jam_buka_input.clear()
-    jam_buka_input.send_keys("10:00")
+    jam_buka_input.send_keys("10:00AM")
     jam_tutup_input.clear()
-    jam_tutup_input.send_keys("09:00")
+    jam_tutup_input.send_keys("09:00AM")
     
     try:
         driver.find_element(By.XPATH, "(//button[@type='submit'])[2]").click()
+        time.sleep(2)
     except:
         driver.find_element(By.XPATH, "//button[contains(text(), 'Simpan Pengaturan')]").click()
+        time.sleep(2)
     
     toast = WebDriverWait(driver, 5).until(
         EC.presence_of_element_located((By.XPATH, "//*[contains(@class, 'toast-error') or contains(text(), 'setelah')]"))

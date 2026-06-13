@@ -1,4 +1,5 @@
 import pytest
+import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -18,8 +19,10 @@ def test_TC_FUNC_004_invalid_update_durasi(driver):
     
     try:
         driver.find_element(By.XPATH, "(//button[@type='submit'])[2]").click()
+        time.sleep(2)
     except:
         driver.find_element(By.XPATH, "//button[contains(text(), 'Simpan Pengaturan')]").click()
+        time.sleep(2)
     
     toast = WebDriverWait(driver, 5).until(
         EC.presence_of_element_located((By.XPATH, "//*[contains(@class, 'toast-error') or contains(text(), 'durasi')]"))

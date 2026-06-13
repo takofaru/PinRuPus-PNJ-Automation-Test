@@ -1,0 +1,4 @@
+--- TEST REPORT ---
+Test Name: test_TC_FUNC_006_invalid_update_jam_istirahat
+Timestamp: 2026-06-13 11:13:27
+Screenshot: screenshots/test_TC_FUNC_006_invalid_update_jam_istirahat.png

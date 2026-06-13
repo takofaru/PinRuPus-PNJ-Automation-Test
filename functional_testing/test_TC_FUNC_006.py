@@ -1,4 +1,5 @@
 import pytest
+import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -12,14 +13,16 @@ def test_TC_FUNC_006_invalid_update_jam_istirahat(driver):
     break_end = driver.find_element(By.NAME, "break_end_weekday")
     
     break_start.clear()
-    break_start.send_keys("13:00")
+    break_start.send_keys("01:00PM")
     break_end.clear()
-    break_end.send_keys("12:00")
+    break_end.send_keys("12:00AM")
     
     try:
         driver.find_element(By.XPATH, "(//button[@type='submit'])[2]").click()
+        time.sleep(2)
     except:
         driver.find_element(By.XPATH, "//button[contains(text(), 'Simpan Pengaturan')]").click()
+        time.sleep(2)
     
     toast = WebDriverWait(driver, 5).until(
         EC.presence_of_element_located((By.XPATH, "//*[contains(@class, 'toast-error') or contains(text(), 'setelah')]"))
